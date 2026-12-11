@@ -1,0 +1,7 @@
+/build/
+/build-check/
+/build-oled242/
+/managed_components/
+/sdkconfig
+/sdkconfig.old
+/promo-screenshots/

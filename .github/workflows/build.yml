@@ -1,0 +1,26 @@
+name: Build BV01 firmware
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        board:
+          - ESP32-S3-MOD-BV01-IPS280-LVGL
+          - ESP32-S3-MOD-BV01-OLED242-LVGL
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build firmware with ESP-IDF 6.1
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v6.1
+          target: esp32s3
+          command: idf.py -DFIRMWARE_BOARD=${{ matrix.board }} build

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OLIGHKER · Wi-Fi 设置</title>
+  <style>
+    :root{color-scheme:dark;font:16px system-ui;background:#0e1726;color:#f4f7fc}
+    main{margin:8vh auto 0;max-width:26rem;padding:1.4rem}.panel{background:#192a41;border:1px solid #314961;border-radius:18px;padding:1.25rem}
+    h1{font-size:1.65rem;margin:.35rem 0 1.2rem}p,small{color:#bfcede}label{display:block;margin:1rem 0 .35rem}
+    input,select,button{font:inherit;padding:.75rem;border:1px solid #49637d;border-radius:10px;box-sizing:border-box}
+    input,select{width:100%;background:#101c2c;color:white}.inline{display:flex;gap:.4rem;align-items:center}
+    button{cursor:pointer;background:#294d70;color:#fff;white-space:nowrap}.submit{width:100%;margin-top:1.1rem;background:#447ede;color:white;font-weight:650}
+    .eye{flex:0 0 auto;min-height:44px}.eye svg{width:21px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body><main><div class="panel">
+  <small>OLIGHKER</small><h1>连接 Wi-Fi</h1>
+  <form method="post" action="/connect" id="form">
+    <input type="hidden" name="token" id="token">
+    <label for="networks">选择网络 / Wi-Fi network</label>
+    <div class="inline"><select id="networks"><option value="">请选择</option></select><button type="button" id="scan">刷新</button></div>
+    <p id="status" role="status">正在搜索附近的 Wi-Fi…</p>
+    <div id="manual"><label for="ssid">网络名称 / SSID</label><input id="ssid" name="ssid" required maxlength="32" autocapitalize="none" autocomplete="off"></div>
+    <label for="password">Wi-Fi 密码 / Password</label>
+    <div class="inline"><input id="password" name="pw" type="password" maxlength="63" autocomplete="new-password">
+      <button type="button" class="eye" id="eye" aria-label="显示密码" aria-pressed="false"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M1 9c3-5 7-7 11-7s8 2 11 7c-3 5-7 7-11 7S4 14 1 9Z"/><circle cx="12" cy="9" r="3"/><path id="slash" d="m3 16 18-14"/></svg></button></div>
+    <button class="submit" type="submit" id="connect" disabled>连接 / Connect</button>
+  </form>
+</div></main><script src="/portal.js" defer></script></body></html>
