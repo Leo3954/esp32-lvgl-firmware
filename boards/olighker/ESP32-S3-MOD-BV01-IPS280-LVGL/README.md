@@ -1,16 +1,18 @@
 # ESP32-S3-MOD-BV01-IPS280-LVGL
 
-OLIGHKER 2.8 英寸无触摸 IPS 板型。主控为 ESP32-S3-N16R8，16 MB Flash，8 MB 八线 PSRAM。ST7789 使用 RGB565，固件显示方向为 320×240 横屏。
+OLIGHKER BV01 with a 2.8-inch non-touch IPS panel. The board uses an ESP32-S3-N16R8 with 16 MB of flash and 8 MB of octal PSRAM. The ST7789 display uses RGB565 in a 320 × 240 landscape layout.
 
-| 外设 | 信号与 ESP32-S3 GPIO |
+[Download the full IPS280 firmware image](https://github.com/Leo3954/esp32-lvgl-firmware/releases/download/ips280-v1.0.0-rc1/ESP32-S3-MOD-BV01-IPS280-LVGL_0x0.bin) · [Release files and checksums](https://github.com/Leo3954/esp32-lvgl-firmware/releases/tag/ips280-v1.0.0-rc1)
+
+| Peripheral | Signals and ESP32-S3 GPIOs |
 | --- | --- |
-| IPS（SPI3） | SCK 12、SDI 11、CS 17、DC 21、RST 38、BLK 47 |
-| TF 卡（SPI2） | SCK 40、MOSI 9、MISO 13、CS 14 |
-| MAX98357A（I²S 输出） | BCLK 15、LRCLK 16、DIN 7 |
-| ICS-43434（I²S 输入） | SCK 5、WS 4、SD 6 |
-| 按键 | BOOT 0、VOL+ 10、VOL− 39，低电平有效 |
-| 指示灯 | 蓝色 LED 18、WS2812B 48 |
-| 电池和充电 | 电压分压 ADC 2、CHG# 1、PGOOD# 8 |
-| 原生 USB | D− 19、D+ 20 |
+| IPS (SPI3) | SCK 12, SDI 11, CS 17, DC 21, RST 38, BLK 47 |
+| TF card (SPI2) | SCK 40, MOSI 9, MISO 13, CS 14 |
+| MAX98357A (I²S output) | BCLK 15, LRCLK 16, DIN 7 |
+| ICS-43434 (I²S input) | SCK 5, WS 4, SD 6 |
+| Buttons | BOOT 0, VOL+ 10, VOL− 39, active low |
+| LEDs | Blue LED 18, WS2812B 48 |
+| Battery and charging | Battery-divider ADC 2, CHG# 1, PGOOD# 8 |
+| Native USB | D− 19, D+ 20 |
 
-显示见 [board.c](board/board.c)。按键、电源、TF 卡和音频使用 [BV01 共用板级源码](../bv01_common/)。
+The display setup is in [board.c](board/board.c). Buttons, power, TF card, and audio use the [shared BV01 board code](../bv01_common/). See the [IPS280 user guide](../../../README.md#ips280-user-guide) for app controls.
