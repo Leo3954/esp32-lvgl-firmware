@@ -1,10 +1,13 @@
-# ESP32-S3-MOD-BV01-IPS280-LVGL
+# esp32-lvgl-firmware
 
-OLIGHKER 2.8 英寸无触摸 IPS 桌面终端固件，包含 TF 音乐、录音、相册、时钟、闹钟、天气、日历和灯效。硬件目标为 ESP32-S3-N16R8，16 MB Flash、8 MB 八线 PSRAM，配备 320×240 ST7789 屏幕。
+基于 ESP-IDF 和 LVGL 的多板型 ESP32 固件。板级配置按 `boards/<品牌>/<板型>/` 组织，媒体、网络、设置和电源逻辑由各板型共用。
 
-同一仓库也支持 [ESP32-S3-MOD-BV01-OLED242-LVGL](boards/olighker/ESP32-S3-MOD-BV01-OLED242-LVGL/README.md)。OLED 版使用独立的 128×64 单色界面，以下应用说明主要对应 IPS280。
+| 品牌与板型 | 屏幕 | 说明 |
+| --- | --- | --- |
+| OLIGHKER · ESP32-S3-MOD-BV01-IPS280-LVGL | 2.8 英寸 ST7789 IPS，320×240，无触摸 | [板型说明](boards/olighker/ESP32-S3-MOD-BV01-IPS280-LVGL/README.md) |
+| OLIGHKER · ESP32-S3-MOD-BV01-OLED242-LVGL | 2.42 英寸 SSD1309 OLED，128×64，无触摸 | [板型说明](boards/olighker/ESP32-S3-MOD-BV01-OLED242-LVGL/README.md) |
 
-## 构建
+## IPS280 构建与应用
 
 在已激活 ESP-IDF 6.1 的终端中，从仓库根目录构建。默认板型为 `ESP32-S3-MOD-BV01-IPS280-LVGL`，也可显式指定：
 
