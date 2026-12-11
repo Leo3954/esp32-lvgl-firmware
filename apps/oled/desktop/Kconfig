@@ -1,0 +1,6 @@
+config OLED242_CBIN_FONT
+    bool
+    default y
+    select LV_FONT_FMT_TXT_LARGE
+    help
+        The embedded XiaoZhi CBIN font stores 16-byte glyph descriptors.

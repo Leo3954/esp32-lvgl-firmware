@@ -17,5 +17,6 @@ typedef struct {
 
 unsigned weather_city_count(void);
 const char *weather_city_name(unsigned city);
+const char *weather_description(int code);
 void weather_request(unsigned city, bool manual);
 weather_forecast_t weather_forecast(unsigned city);

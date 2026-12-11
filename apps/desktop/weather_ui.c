@@ -142,21 +142,6 @@ static bool weather_connected(bool online, bool clock_valid)
 #endif
 }
 
-static const char *description(int code)
-{
-    if (code == 0) return "Clear";
-    if (code == 1 || code == 2) return "Partly cloudy";
-    if (code == 3) return "Overcast";
-    if (code == 45 || code == 48) return "Fog";
-    if (code >= 51 && code <= 57) return "Drizzle";
-    if (code >= 61 && code <= 67) return "Rain";
-    if (code >= 71 && code <= 77) return "Snow";
-    if (code >= 80 && code <= 82) return "Showers";
-    if (code == 85 || code == 86) return "Snow showers";
-    if (code >= 95) return "Thunder";
-    return "Unknown";
-}
-
 static void refresh(void)
 {
     bool online = network_status().state == NET_ONLINE;
@@ -190,7 +175,7 @@ static void refresh(void)
     lv_obj_set_style_text_color(condition, accent, 0);
     if (forecast.has_data) {
         lv_label_set_text_fmt(temperature, "%d", forecast.temperature);
-        lv_label_set_text(condition, description(forecast.code));
+        lv_label_set_text(condition, weather_description(forecast.code));
         for (unsigned i = 0; i < WEATHER_DAYS; ++i) {
             weather_day_t *day = &forecast.days[i];
             sky_t daily_sky = sky_for(day->code);

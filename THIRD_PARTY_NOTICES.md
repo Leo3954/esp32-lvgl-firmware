@@ -47,6 +47,12 @@ This bitmap subset derives from [Noto Sans SC](https://github.com/google/fonts/t
 
 The music filename bitmap in `components/music_font/music_han.bin` also derives from Noto Sans SC under that license. It can be regenerated with `tools/make_music_font.py`.
 
+The supplemental OLED filename bitmap in `apps/oled/desktop/oled_thin.bin` uses the same Noto Sans SC source and license. It can be regenerated with `tools/make_oled_font.py`.
+
+## XiaoZhi OLED font assets
+
+The files in `apps/oled/desktop/xiaozhi_fonts` are unmodified from `78/xiaozhi-fonts` 2.0.0 ([78/noto-fonts source](https://github.com/78/noto-fonts/tree/d45dbc64052d57048f20ab1770074172ce9eb53b)). The package declares the [Apache License, Version 2.0](LICENSE-APACHE-2.0.txt). The Noto-derived font assets use the [SIL Open Font License](components/ui_theme/OFL-Desktop-Hans.txt). The Material Symbols artwork is by Google.
+
 ## cJSON 1.7.19~2
 
 Copyright (c) 2009-2017 Dave Gamble and cJSON contributors

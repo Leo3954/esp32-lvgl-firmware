@@ -1,0 +1,2 @@
+# Preserve the bytes of the original OLED font package on every platform.
+/apps/oled/desktop/xiaozhi_fonts/** -text
